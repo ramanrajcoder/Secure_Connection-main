@@ -1,0 +1,18 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/notes'
+order: 2000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Chat Application",
+      "content": "Chat application go web and chat now"
+    }
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'

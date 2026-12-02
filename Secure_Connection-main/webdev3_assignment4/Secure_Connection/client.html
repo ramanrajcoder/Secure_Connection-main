@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Real-Time Chat</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    input, button { padding: 8px; margin: 5px 0; }
+    #log { border: 1px solid #ccc; padding: 10px; height: 200px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <h2>Socket.IO Chat</h2>
+  
+  <div>
+    <input id="name" placeholder="Enter your name (e.g., Aditi)" />
+    <button onclick="register()">Set Name</button>
+  </div>
+
+  <div>
+    <input id="msg" placeholder="Type a message..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <div id="log"></div>
+
+  <!-- Include the Socket.IO client script (served automatically by the server) -->
+  <script src="http://localhost:5000/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io('http://localhost:5000');
+
+    // Log connection
+    socket.on('connect', () => {
+      console.log('Connected to server:', socket.id);
+    });
+
+    // Register name
+    function register() {
+      const name = document.getElementById('name').value;
+      socket.emit('register', name);
+      alert(`Registered as ${name}`);
+    }
+
+    // Send message
+    function sendMessage() {
+      const msg = document.getElementById('msg').value;
+      if (msg) {
+        socket.emit('chat:message', msg);
+        document.getElementById('msg').value = '';
+      }
+    }
+
+    socket.on('chat:message', (data) => {
+      const log = document.getElementById('log');
+      const p = document.createElement('p');
+      p.textContent = `[${data.room}] ${data.user}: ${data.message}`;
+      log.appendChild(p);
+      log.scrollTop = log.scrollHeight;
+    });
+  </script>
+</body>
+</html>

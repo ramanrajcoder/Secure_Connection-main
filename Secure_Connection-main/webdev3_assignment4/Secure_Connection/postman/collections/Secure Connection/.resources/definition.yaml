@@ -1,0 +1,16 @@
+$kind: collection
+name: Secure Connection
+variables:
+  - key: base_url
+    value: 'http://localhost:5000'
+  - key: email
+    value: ''
+  - key: password
+    value: ''
+  - key: token
+    value: ''
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'
